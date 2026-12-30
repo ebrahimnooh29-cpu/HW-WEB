@@ -1,0 +1,35 @@
+.cards{
+    display: grid ;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr)) ;
+    gap:18px ;
+    width: 100%;
+    
+}
+.card{
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    text-align: center;
+    display: block;
+    max-width: 500px;
+    min-width: 200px;
+    overflow: hidden;
+    background-color: rgba(10, 20, 102, 0.2);
+}
+.card img{
+    height: 100px;
+
+}
+.card_body{
+    padding: 14px;
+}
+.hash{
+    z-index: 1000;
+    position:fixed;
+    bottom: 30px;
+    left: 30px;
+    background-color: rgba(10, 20, 102, 0.2);
+    border: 3px solid;
+    text-decoration:none;
+    height: 20px;
+   
+}

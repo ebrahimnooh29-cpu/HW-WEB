@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إعدادات الكوكيز</title>
+<style>
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #eef2f7;
+    color: #1e293b;
+    padding: 15px;
+}
+.box {
+    max-width: 480px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #d5dce6;
+    border-radius: 10px;
+}
+h2 {
+    margin-top: 0;
+    color: #0f172a;
+}
+input, select, button {
+    padding: 7px 10px;
+    margin: 4px 0;
+    font-size: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+input, select {
+    background: #f8fafc;
+}
+button {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+button.gray {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+button.red {
+    background: #ef4444;
+    color: #fff;
+}
+pre {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 10px;
+    direction: ltr;
+    text-align: left;
+    white-space: pre-wrap;
+    word-break: break-all;
+    color: #334155;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>تجربة حفظ الإعدادات بالكوكيز</h2>
+    <p>الكوكي هنا يبقى <strong>ساعة كاملة</strong> (3600 ثانية) لتتمكن من فحصه براحة.</p>
+
+    <input type="text" id="name" placeholder="اسمك">
+    <select id="mode">
+        <option value="light">فاتح</option>
+        <option value="dark">داكن</option>
+    </select>
+    <br>
+    <button onclick="save()">حفظ الإعدادات</button>
+    <button class="gray" onclick="show()">تحديث العرض</button>
+    <button class="red" onclick="clearAll()">مسح الكل</button>
+    <button class="gray" onclick="test()">سحب البيانات</button>
+
+    <h4>المحفوظ حالياً:</h4>
+    <pre id="box">لا يوجد شيء محفوظ حالياً</pre>
+</div>
+
+<script>
+const EXPIRE_SEC = 3600; // ساعة كاملة
+
+function setCookie(key, value, sec) {
+    document.cookie = encodeURIComponent(key) + "=" + encodeURIComponent(value) + "; max-age=" + sec;
+}
+
+function getCookie(key) {
+    if (!document.cookie) return null;
+    const list = document.cookie.split("; ");
+    for (const item of list) {
+        const idx = item.indexOf("=");
+        const k = idx > -1 ? item.slice(0, idx) : item;
+        const v = idx > -1 ? item.slice(idx + 1) : "";
+        if (decodeURIComponent(k) === key) {
+            return decodeURIComponent(v);
+        }
+    }
+    return null;
+}
+
+function save() {
+    const user = document.getElementById("name").value.trim() || "زائر";
+    const mode = document.getElementById("mode").value;
+    setCookie("user", user, EXPIRE_SEC);
+    setCookie("mode", mode, EXPIRE_SEC);
+    applyMode();
+    show();
+}
+
+function clearAll() {
+    setCookie("user", "", 0);
+    setCookie("mode", "", 0);
+    setCookie("info", "", 0);
+    applyMode();
+    show();
+}
+
+function applyMode() {
+    const mode = getCookie("mode");
+    document.body.style.background = mode === "dark" ? "#334155" : "#eef2f7";
+}
+
+function show() {
+    const box = document.getElementById("box");
+    box.textContent = document.cookie ? decodeURIComponent(document.cookie) : "لا يوجد شيء محفوظ حالياً";
+}
+
+function test() {
+    const time = new Date().toLocaleTimeString();
+    const screenSize = screen.width + "x" + screen.height;
+    const lang = navigator.language;
+    const url = location.href;
+
+    const data = "Time=" + time + " | Screen=" + screenSize + " | Lang=" + lang + " | URL=" + url;
+    setCookie("info", data, EXPIRE_SEC);
+
+    const box = document.getElementById("box");
+    box.textContent =
+        decodeURIComponent(document.cookie) + "\n\n" +
+        "- الوقت: " + time + "\n" +
+        "- حجم الشاشة: " + screenSize + "\n" +
+        "- لغة المتصفح: " + lang + "\n" +
+        "- الرابط: " + url + "\n" +
+        "- تنبيه: لا توافق على أي كوكيز في مواقع غير موثوقة.";
+}
+
+test();
+applyMode();
+</script>
+
+</body>
+</html>

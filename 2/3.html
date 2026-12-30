@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .inp {
+            width: 100px;
+            border: 3px solid red;
+        }
+
+        #inp {
+            width: 100px;
+            border: 3px solid gold;
+        }
+
+        button {
+            margin: 10px;
+            background-color: blue;
+            color: #0cfe65;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>نحقق من النص العربي </h1>
+    <label for="">ادخل النص</label><br>
+    <textarea name="" id="isArabic" cols="30" rows="10" placeholder="باللغة العربية"></textarea>
+
+<br><br>
+    <button id="check" style="background-color: red;color: #000;"
+     onclick="checkLang()">
+        check </button><br>
+    <p id="result"></p>
+    <script>
+        function checkLang() {
+            const check =
+             /^[\p{Script=Arabic}\p{M}\s'-]+$/u;
+            const text=
+            document.getElementById("isArabic").value.trim();
+            
+            if(text===""){
+                showResult("ادخل النص اولا","red");
+            }
+            else if (check.test(text)) {
+                showResult(" النص عربي","green");
+            }
+            else {
+                showResult(" النص غير عربي ","red");
+            }
+        }
+        function showResult(m,c){
+            const result = document.getElementById("result");
+            result.textContent=m;
+            result.style.color=c;
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,49 @@
+body{
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    direction: rtl;
+    
+}
+div,input,.image_file,.user{
+    width: 300px;
+    height: 50px;
+    font-size:large;
+    border:3px solid rgba(17, 6, 6, 0.5);
+    background-color: cornflowerblue;
+    color: white;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    
+    display: flex;
+    
+}
+a{
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.874);
+}
+.save{
+    display: block;
+    width: 70px;
+    height: 35px;
+    font-size: larger;
+    background-color: green;
+    color: black;
+    
+}
+.update{
+    width: 60px;
+    height: 30px;
+    font-size: larger;
+    background-color: yellow;
+    color: black;
+}
+.delete{
+    width: 60px;
+    height: 30px;
+    font-size: larger;
+    background-color: red;
+    color: black;
+}

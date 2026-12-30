@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مسودة التبويب</title>
+<style>
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #eef2f7;
+    color: #1e293b;
+    padding: 15px;
+}
+.box {
+    max-width: 460px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #d5dce6;
+    border-radius: 10px;
+}
+h2 {
+    margin-top: 0;
+    color: #0f172a;
+}
+input, textarea, button {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    margin: 5px 0;
+    font-size: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+input, textarea {
+    background: #f8fafc;
+}
+button {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    margin-top: 8px;
+}
+.num {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>حفظ المسودة في نفس التبويب</h2>
+    <p>عدد مرات التحديث هنا: <span class="num" id="count">0</span></p>
+    <p>اكتب أي شيء وحدّث الصفحة، ثم جرب فتحها في تبويب آخر لتلاحظ الفرق.</p>
+
+    <input type="text" id="name" placeholder="اسمك" oninput="save()">
+    <textarea id="note" rows="4" placeholder="اكتب ملاحظاتك هنا..." oninput="save()"></textarea>
+    <button onclick="send()">إرسال ومسح المسودة</button>
+</div>
+
+<script>
+const visits = Number(sessionStorage.getItem("visits") || 0) + 1;
+sessionStorage.setItem("visits", String(visits));
+document.getElementById("count").textContent = visits;
+
+document.getElementById("name").value = sessionStorage.getItem("name") || "";
+document.getElementById("note").value = sessionStorage.getItem("note") || "";
+
+function save() {
+    sessionStorage.setItem("name", document.getElementById("name").value);
+    sessionStorage.setItem("note", document.getElementById("note").value);
+}
+
+function send() {
+    alert("تم إرسال البيانات");
+    sessionStorage.clear();
+    document.getElementById("name").value = "";
+    document.getElementById("note").value = "";
+    document.getElementById("count").textContent = "0";
+}
+</script>
+
+</body>
+</html>

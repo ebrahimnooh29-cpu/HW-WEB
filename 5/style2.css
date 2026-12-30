@@ -1,0 +1,88 @@
+body{
+    display: block;
+    align-items: center;
+    text-align: center;
+    direction: rtl;
+    
+}
+.cards{
+    display: grid ;
+    grid-template-columns: repeat(4,minmax(250px,1fr)) ;
+    align-items: center;
+    gap:18px ;
+    width: 100%;
+    justify-content: space-between;
+    border: 3px solid black;
+}
+.card{
+    /*border: 1px solid #e2e8f0;
+    border-radius: 14px;*/
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    display: grid;
+    max-width: 500px;
+    min-width: 200px;
+    overflow: hidden;
+    justify-items: center;
+    margin: 0% auto;
+}
+.card p{
+    width: 300px;
+    height: 30px;
+    font-size:x-large;
+    border:3px solid rgba(17, 6, 6, 0.5);
+    background-color: cornflowerblue;
+    color: white;
+    margin: 10px auto;   
+    text-align: center;
+    align-items:center ;
+    justify-content: center;
+    display: flex;
+    }
+.card img{
+    height: 100px;
+}
+.card_body{
+    
+    padding: 14px;
+    justify-content: center;
+    align-items: center;
+
+
+
+}
+.hash{
+    z-index: 1000;
+    position:fixed;
+    bottom: 30px;
+    left: 30px;
+    background-color: rgba(10, 20, 102, 0.2);
+    border: 3px solid;
+    text-decoration:none;
+    height: 20px;
+   
+}
+.update{
+    width: 90px;
+    height: 50px;
+    font-size: larger;
+    background-color: yellow;
+    color: black;
+    
+    
+}
+.delete{
+    width: 90px;
+    height: 50px;
+    font-size: larger;
+    background-color: red;
+    color: black;
+}
+form{
+    display: flex;
+    justify-content:center;
+    gap: 50px;
+    width: 300px;
+    margin: 10px auto;
+}
